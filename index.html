@@ -17,8 +17,18 @@ html,body{background:var(--paper);color:var(--ink);font-family:'Noto Serif KR',s
 .wrap{max-width:1120px;margin:0 auto;padding:32px 24px 100px}
 
 /* ── 마스트헤드 ── */
-.mast{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:12px;border-bottom:.5px solid var(--ink);margin-bottom:28px}
+.mast{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:12px;border-bottom:.5px solid var(--ink);margin-bottom:0}
 .mast-brand{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:400;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-mute)}
+
+/* ── 탭 내비게이션 ── */
+.tab-nav{display:flex;gap:0;margin-bottom:28px;border-bottom:.5px solid var(--rule);padding-top:12px}
+.tab-btn{padding:10px 28px;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;background:transparent;color:var(--ink-mute);border:none;border-bottom:2.5px solid transparent;transition:all .15s;margin-bottom:-0.5px}
+.tab-btn.active{color:var(--ink);border-bottom-color:var(--c-primary)}
+.tab-btn:hover:not(.active){color:var(--ink-soft)}
+
+/* ── Progress counter ── */
+.progress-counter{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-mute);letter-spacing:.08em;margin-left:auto;display:flex;align-items:center;gap:6px;padding:10px 0}
+.progress-counter .count{color:var(--c-primary);font-weight:500}
 
 /* ── 타이틀 ── */
 .page-title{font-weight:900;font-size:36px;line-height:1.25;letter-spacing:-.03em;margin-bottom:8px}
@@ -43,10 +53,17 @@ textarea:focus{border-bottom-color:var(--c-primary)}
 .btn-row{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
 
 /* ── 모드 토글 ── */
-.mode-bar{display:flex;gap:0;margin-bottom:20px;border:.5px solid var(--rule);width:fit-content}
+.mode-bar{display:flex;gap:0;margin-bottom:4px;border:.5px solid var(--rule);width:fit-content}
 .mode-btn{padding:10px 24px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;background:var(--paper-card);color:var(--ink-mute);border:none;border-right:.5px solid var(--rule);transition:all .15s}
 .mode-btn:last-child{border-right:none}
 .mode-btn.active{background:var(--ink);color:var(--paper)}
+
+/* ── 빈칸 서브바 ── */
+.blank-sub-bar{display:none;gap:0;margin-bottom:20px;border:.5px solid var(--rule);width:fit-content}
+.blank-sub-bar.show{display:flex}
+.blank-sub-btn{padding:8px 18px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;cursor:pointer;background:var(--paper-card);color:var(--ink-mute);border:none;border-right:.5px solid var(--rule);transition:all .15s}
+.blank-sub-btn:last-child{border-right:none}
+.blank-sub-btn.active{background:var(--c-primary);color:#fff}
 
 /* ── 로딩 ── */
 .loading{display:none;text-align:center;padding:40px;color:var(--ink-mute);font-style:italic}
@@ -73,7 +90,7 @@ textarea:focus{border-bottom-color:var(--c-primary)}
 .box-label-where{background:var(--ink-mute);color:#fff}
 .box-label-when{background:var(--ink-mute);color:#fff}
 
-/* 도트 패턴 영역 (그림 그리기 공간) */
+/* 도트 패턴 영역 */
 .box-dots{height:48px;background-image:radial-gradient(circle,var(--rule) .8px,transparent .8px);background-size:12px 12px;background-position:center;border-bottom:.5px solid var(--rule)}
 
 /* 한국어 */
@@ -90,7 +107,7 @@ textarea:focus{border-bottom-color:var(--c-primary)}
 .box.empty .box-dots{opacity:.3}
 
 /* 빈칸 모드 */
-.blank-mode .box-en{color:transparent;border-bottom:1.5px dashed var(--rule);background:repeating-linear-gradient(90deg,transparent,transparent 18px,var(--rule) 18px,var(--rule) 18.5px)}
+.blank-mode .box-en.blanked{color:transparent;border-bottom:1.5px dashed var(--rule);background:repeating-linear-gradient(90deg,transparent,transparent 18px,var(--rule) 18px,var(--rule) 18.5px)}
 
 /* 전체 해석 */
 .sent-trans{padding:14px 24px;font-size:14px;color:var(--ink-soft);display:flex;align-items:flex-start;gap:8px}
@@ -100,13 +117,65 @@ textarea:focus{border-bottom-color:var(--c-primary)}
 .sent-note{padding:12px 24px;font-size:12px;color:var(--ink-mute);border-top:.5px solid var(--rule);font-family:'JetBrains Mono',monospace;letter-spacing:.04em}
 .sent-note b{color:var(--c-secondary)}
 
+/* ── 맵 홈 ── */
+.map-section{display:none}
+.map-title{font-weight:900;font-size:28px;line-height:1.3;letter-spacing:-.02em;margin-bottom:8px}
+.map-title em{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;color:var(--c-primary)}
+.map-deck{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:15px;color:var(--ink-mute);margin-bottom:24px}
+
+.map-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:0;border:.5px solid var(--rule);background:var(--paper-card);margin-bottom:24px}
+.map-col{border-right:.5px solid var(--rule);text-align:center}
+.map-col:last-child{border-right:none}
+.map-col-header{padding:14px 8px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#fff}
+.map-col-header.h-grammar{background:var(--c-secondary)}
+.map-col-header.h-who{background:var(--c-primary)}
+.map-col-header.h-verb{background:var(--c-primary)}
+.map-col-header.h-object{background:var(--c-accent)}
+.map-col-header.h-where{background:var(--ink-mute)}
+.map-col-header.h-when{background:var(--ink-mute)}
+.map-col-body{padding:10px 6px 14px;display:flex;flex-direction:column;gap:6px;align-items:center}
+
+.map-chip{display:inline-block;padding:5px 10px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.06em;border:.5px solid var(--rule);background:var(--paper);color:var(--ink-soft);cursor:pointer;transition:all .15s;width:100%;max-width:120px;text-align:center}
+.map-chip:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+/* Level indicators */
+.map-levels{display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.map-level-badge{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.1em;padding:6px 14px;border:.5px solid var(--rule);color:var(--ink-mute)}
+.map-level-badge strong{color:var(--c-primary)}
+
+/* ── 라이브러리 ── */
+.library-section{display:none}
+.lib-title{font-weight:900;font-size:28px;line-height:1.3;letter-spacing:-.02em;margin-bottom:8px}
+.lib-title em{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;color:var(--c-primary)}
+.lib-deck{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:15px;color:var(--ink-mute);margin-bottom:20px}
+
+.lib-filters{display:flex;gap:0;margin-bottom:20px;border:.5px solid var(--rule);width:fit-content}
+.lib-filter-btn{padding:9px 22px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;background:var(--paper-card);color:var(--ink-mute);border:none;border-right:.5px solid var(--rule);transition:all .15s}
+.lib-filter-btn:last-child{border-right:none}
+.lib-filter-btn.active{background:var(--ink);color:var(--paper)}
+
+.lib-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.lib-card{background:var(--paper-card);border:.5px solid var(--rule);padding:20px;cursor:pointer;transition:all .15s;position:relative}
+.lib-card:hover{border-color:var(--ink);box-shadow:0 2px 8px rgba(28,25,22,.08)}
+.lib-card-top{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.lib-badge{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500;letter-spacing:.1em;padding:3px 8px;color:#fff}
+.lib-badge-L1{background:var(--c-primary)}
+.lib-badge-L2{background:var(--c-secondary)}
+.lib-badge-L3{background:var(--c-accent)}
+.lib-badge-L4{background:var(--ink)}
+.lib-topic{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.08em;color:var(--ink-mute)}
+.lib-text{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:500;color:var(--ink);line-height:1.5;margin-bottom:8px}
+.lib-chapter{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.1em;color:var(--ink-mute);text-transform:uppercase}
+.lib-check{position:absolute;top:12px;right:14px;font-size:14px;color:var(--c-accent);display:none}
+.lib-card.analyzed .lib-check{display:block}
+
 /* ── 토스트 ── */
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--paper);padding:10px 24px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;z-index:9999;transition:transform .3s;pointer-events:none}
 .toast.show{transform:translateX(-50%) translateY(0)}
 
 /* ── 인쇄 ── */
 @media print{
-  .input-card,.mast,.mode-bar,.btn-row,.loading,.toast,.controls,.deck,.page-title{display:none!important}
+  .input-card,.mast,.mode-bar,.blank-sub-bar,.btn-row,.loading,.toast,.controls,.deck,.page-title,.tab-nav,.map-section,.library-section,.progress-counter{display:none!important}
   .sent-block{box-shadow:none;break-inside:avoid}
   body{background:#fff}.wrap{max-width:100%;padding:12px}
   .boxes{grid-template-columns:repeat(6,1fr)}
@@ -116,6 +185,9 @@ textarea:focus{border-bottom-color:var(--c-primary)}
   .page-title{font-size:26px}
   .boxes{grid-template-columns:repeat(3,1fr)}
   .controls{flex-direction:column}
+  .map-grid{grid-template-columns:repeat(3,1fr)}
+  .tab-btn{padding:10px 16px;font-size:11px}
+  .lib-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -124,53 +196,95 @@ textarea:focus{border-bottom-color:var(--c-primary)}
 
 <div class="mast">
   <div class="mast-brand">EPL Sentence Map System</div>
-  <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ink-mute)">Phase 1</div>
+  <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ink-mute)">Phase 3</div>
 </div>
 
-<h1 class="page-title">의미순 <em>Map</em>으로<br>문장을 펼치세요.</h1>
-<p class="deck">6박스 의미순 맵 위에 영어 문장을 자동 배치합니다.</p>
+<!-- Tab Navigation -->
+<nav class="tab-nav">
+  <button class="tab-btn" onclick="switchTab('map')" data-tab="map">맵</button>
+  <button class="tab-btn active" onclick="switchTab('analyzer')" data-tab="analyzer">분석기</button>
+  <button class="tab-btn" onclick="switchTab('library')" data-tab="library">라이브러리</button>
+  <div class="progress-counter">분석한 문장: <span class="count" id="progress-count">0</span>개</div>
+</nav>
 
-<div class="input-card">
-  <h2>Text Input</h2>
-  <textarea id="input-text" placeholder="영어 본문을 붙여넣으세요"></textarea>
-  <div class="controls">
-    <div class="ctrl-group">
-      <label>Level</label>
-      <select id="sel-level">
-        <option value="L1">L1 Foundation (초5~중1)</option>
-        <option value="L2" selected>L2 Intermediate (중1~중2)</option>
-        <option value="L3">L3 Advanced (중2~중3)</option>
-        <option value="L4">L4 Mastery (중3~고1)</option>
-      </select>
+<!-- ═══════ MAP SECTION ═══════ -->
+<div class="map-section" id="section-map">
+  <h1 class="map-title">EPL 의미순 <em>Sentence Map</em></h1>
+  <p class="map-deck">6박스 구조 위에 영어 문법이 어떻게 배치되는지 한눈에 확인하세요.</p>
+
+  <div class="map-levels">
+    <div class="map-level-badge"><strong>L1-L2</strong> &nbsp;누가 + 동작 + 누구무엇</div>
+    <div class="map-level-badge"><strong>L2</strong> &nbsp;+ 어디 + 언제</div>
+    <div class="map-level-badge"><strong>L3-L4</strong> &nbsp;+ 문법박스 + 고급 문법</div>
+  </div>
+
+  <div class="map-grid" id="map-grid"></div>
+</div>
+
+<!-- ═══════ ANALYZER SECTION ═══════ -->
+<div id="section-analyzer">
+  <h1 class="page-title">의미순 <em>Map</em>으로<br>문장을 펼치세요.</h1>
+  <p class="deck">6박스 의미순 맵 위에 영어 문장을 자동 배치합니다.</p>
+
+  <div class="input-card">
+    <h2>Text Input</h2>
+    <textarea id="input-text" placeholder="영어 본문을 붙여넣으세요"></textarea>
+    <div class="controls">
+      <div class="ctrl-group">
+        <label>Level</label>
+        <select id="sel-level">
+          <option value="L1">L1 Foundation (초5~중1)</option>
+          <option value="L2" selected>L2 Intermediate (중1~중2)</option>
+          <option value="L3">L3 Advanced (중2~중3)</option>
+          <option value="L4">L4 Mastery (중3~고1)</option>
+        </select>
+      </div>
+      <div class="ctrl-group">
+        <label>Sample</label>
+        <select id="sel-sample" onchange="loadSample(this.value)">
+          <option value="">샘플 선택</option>
+          <option value="0">L1 · I read books.</option>
+          <option value="1">L2 · She is swimming in the pool now.</option>
+          <option value="2">L2 · Where does he play soccer?</option>
+          <option value="3">L3 · I like baseball, and my sister likes soccer.</option>
+        </select>
+      </div>
     </div>
-    <div class="ctrl-group">
-      <label>Sample</label>
-      <select id="sel-sample" onchange="loadSample(this.value)">
-        <option value="">샘플 선택</option>
-        <option value="0">L1 · I read books.</option>
-        <option value="1">L2 · She is swimming in the pool now.</option>
-        <option value="2">L2 · Where does he play soccer?</option>
-        <option value="3">L3 · I like baseball, and my sister likes soccer.</option>
-      </select>
+    <div class="btn-row">
+      <button class="btn btn-primary" id="analyze-btn" onclick="analyze()">Analyze</button>
+      <button class="btn btn-secondary" onclick="document.getElementById('input-text').value='';toast('초기화')">Clear</button>
+      <button class="btn btn-secondary" onclick="window.print()">인쇄/PDF</button>
     </div>
   </div>
-  <div class="btn-row">
-    <button class="btn btn-primary" id="analyze-btn" onclick="analyze()">Analyze</button>
-    <button class="btn btn-secondary" onclick="document.getElementById('input-text').value='';toast('초기화')">Clear</button>
-    <button class="btn btn-secondary" onclick="window.print()">🖨 인쇄/PDF</button>
+
+  <div class="loading" id="loading"><span class="pulse-dot"></span>의미순 맵으로 배치하는 중…</div>
+
+  <!-- 모드 토글 -->
+  <div class="mode-bar" id="mode-bar" style="display:none">
+    <button class="mode-btn active" onclick="setMode('learn')">학습</button>
+    <button class="mode-btn" onclick="setMode('blank')">빈칸</button>
+    <button class="mode-btn" onclick="setMode('answer')">정답</button>
   </div>
+
+  <!-- 빈칸 서브바 -->
+  <div class="blank-sub-bar" id="blank-sub-bar">
+    <button class="blank-sub-btn active" onclick="setBlankTarget('all')">전체 빈칸</button>
+    <button class="blank-sub-btn" onclick="setBlankTarget('verb')">동작만 빈칸</button>
+    <button class="blank-sub-btn" onclick="setBlankTarget('object')">누구·무엇만</button>
+    <button class="blank-sub-btn" onclick="setBlankTarget('place-time')">어디·언제만</button>
+  </div>
+
+  <div id="output"></div>
 </div>
 
-<div class="loading" id="loading"><span class="pulse-dot"></span>의미순 맵으로 배치하는 중…</div>
+<!-- ═══════ LIBRARY SECTION ═══════ -->
+<div class="library-section" id="section-library">
+  <h1 class="lib-title">문장 <em>Library</em></h1>
+  <p class="lib-deck">레벨별 예문을 골라 바로 분석해 보세요.</p>
 
-<!-- 모드 토글 -->
-<div class="mode-bar" id="mode-bar" style="display:none">
-  <button class="mode-btn active" onclick="setMode('learn')">학습</button>
-  <button class="mode-btn" onclick="setMode('blank')">빈칸</button>
-  <button class="mode-btn" onclick="setMode('answer')">정답</button>
+  <div class="lib-filters" id="lib-filters"></div>
+  <div class="lib-grid" id="lib-grid"></div>
 </div>
-
-<div id="output"></div>
 
 </div>
 <div class="toast" id="toast"></div>
@@ -188,12 +302,157 @@ const BOX_LABELS=['문법박스','누가','동작','누구·무엇','어디','�
 const BOX_EN=['Grammar','Who','Does','What/Whom','Where','When'];
 const BOX_CSS=['grammar','who','verb','object','where','when'];
 
-let currentResult=null, currentMode='learn';
+const MAP_TREE={
+  grammar:['접속사','의문사'],
+  who:['명사','대명사','명사구','동명사구','to부정사구'],
+  verb:['현재시제','과거시제','미래시제','진행형','완료형','수동태','조동사'],
+  object:['명사','형용사(보어)','to부정사','동명사','관계사절'],
+  where:['전치사구','부사'],
+  when:['전치사구(시간)','부사']
+};
 
+const MAP_EXAMPLES={
+  '접속사':'I like baseball, and my sister likes soccer.',
+  '의문사':'Where does he play soccer?',
+  '명사':'I read books.',
+  '대명사':'She likes apples.',
+  '명사구':'The cat is sleeping under the table.',
+  '동명사구':'Reading books is my favorite hobby.',
+  'to부정사구':'To travel is my dream.',
+  '현재시제':'I read books.',
+  '과거시제':'I visited my grandmother last weekend.',
+  '미래시제':'I will study tomorrow.',
+  '진행형':'She is swimming in the pool now.',
+  '완료형':'She has lived in Seoul since 2020.',
+  '수동태':'The book was written by a famous author.',
+  '조동사':'You should study harder for the exam.',
+  '형용사(보어)':'He is a teacher.',
+  'to부정사':'I want to travel around the world.',
+  '동명사':'Reading books is my favorite hobby.',
+  '관계사절':'The book that I borrowed from the library is interesting.',
+  '전치사구':'The cat is sleeping under the table.',
+  '부사':'They play soccer every day.',
+  '전치사구(시간)':'I visited my grandmother last weekend.'
+};
+
+const LIBRARY_DATA=[
+  {level:"L1",topic:"기본문장",text:"I read books.",chapter:"Ch.2 Form"},
+  {level:"L1",topic:"기본문장",text:"She likes apples.",chapter:"Ch.2 Form"},
+  {level:"L1",topic:"기본동사",text:"They play soccer every day.",chapter:"Ch.2 Form"},
+  {level:"L1",topic:"be동사",text:"He is a teacher.",chapter:"Ch.2 Form"},
+  {level:"L1",topic:"기본문장",text:"We eat lunch at noon.",chapter:"Ch.2 Form"},
+  {level:"L2",topic:"진행형",text:"She is swimming in the pool now.",chapter:"Ch.3 Grammar"},
+  {level:"L2",topic:"의문문",text:"Where does he play soccer?",chapter:"Ch.2 Form"},
+  {level:"L2",topic:"과거시제",text:"I visited my grandmother last weekend.",chapter:"Ch.3 Grammar"},
+  {level:"L2",topic:"부사구",text:"The cat is sleeping under the table.",chapter:"Ch.2 Form"},
+  {level:"L2",topic:"의문문",text:"What did you eat for breakfast?",chapter:"Ch.2 Form"},
+  {level:"L3",topic:"중문",text:"I like baseball, and my sister likes soccer.",chapter:"Ch.2 Form"},
+  {level:"L3",topic:"수동태",text:"The book was written by a famous author.",chapter:"Ch.3 Grammar"},
+  {level:"L3",topic:"to부정사",text:"I want to travel around the world.",chapter:"Ch.3 Grammar"},
+  {level:"L3",topic:"동명사",text:"Reading books is my favorite hobby.",chapter:"Ch.3 Grammar"},
+  {level:"L3",topic:"조동사",text:"You should study harder for the exam.",chapter:"Ch.3 Grammar"},
+  {level:"L4",topic:"관계사",text:"The book that I borrowed from the library is interesting.",chapter:"Ch.3 Grammar"},
+  {level:"L4",topic:"가정법",text:"If I had more time, I would learn French.",chapter:"Ch.3 Grammar"},
+  {level:"L4",topic:"현재완료",text:"She has lived in Seoul since 2020.",chapter:"Ch.3 Grammar"},
+  {level:"L4",topic:"분사구문",text:"Walking along the river, I found a small cafe.",chapter:"Ch.3 Grammar"},
+  {level:"L4",topic:"비교급",text:"This problem is more difficult than I expected.",chapter:"Ch.3 Grammar"},
+];
+
+let currentResult=null, currentMode='learn', blankTarget='all', currentLibFilter='all';
+
+/* ── Progress (localStorage) ── */
+function getAnalyzed(){
+  try{return JSON.parse(localStorage.getItem('epl_analyzed')||'[]')}catch(e){return[]}
+}
+function addAnalyzed(text){
+  const arr=getAnalyzed();
+  const t=text.trim();
+  if(!arr.includes(t)){arr.push(t);localStorage.setItem('epl_analyzed',JSON.stringify(arr))}
+  updateProgressCount();
+}
+function updateProgressCount(){
+  document.getElementById('progress-count').textContent=getAnalyzed().length;
+}
+
+/* ── Toast ── */
 function toast(m){const e=document.getElementById('toast');e.textContent=m;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),1600)}
 function esc(s){return(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function loadSample(v){if(v==='')return;document.getElementById('input-text').value=SAMPLES[parseInt(v)];document.getElementById('sel-sample').value=''}
 
+/* ── Tab Navigation ── */
+function switchTab(tab){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelector(`.tab-btn[data-tab="${tab}"]`).classList.add('active');
+  document.getElementById('section-map').style.display=tab==='map'?'block':'none';
+  document.getElementById('section-analyzer').style.display=tab==='analyzer'?'block':'none';
+  document.getElementById('section-library').style.display=tab==='library'?'block':'none';
+  location.hash=tab;
+  if(tab==='map')renderMap();
+  if(tab==='library')renderLibrary();
+}
+
+/* ── Map Home ── */
+function renderMap(){
+  const grid=document.getElementById('map-grid');
+  const headerClasses=['h-grammar','h-who','h-verb','h-object','h-where','h-when'];
+  let html='';
+  BOX_KEYS.forEach((key,i)=>{
+    html+=`<div class="map-col">`;
+    html+=`<div class="map-col-header ${headerClasses[i]}">${BOX_LABELS[i]}<br><span style="font-size:8px;opacity:.7">${BOX_EN[i]}</span></div>`;
+    html+=`<div class="map-col-body">`;
+    (MAP_TREE[key]||[]).forEach(node=>{
+      html+=`<div class="map-chip" onclick="mapChipClick('${esc(MAP_EXAMPLES[node]||'')}')">${node}</div>`;
+    });
+    html+=`</div></div>`;
+  });
+  grid.innerHTML=html;
+}
+
+function mapChipClick(example){
+  if(!example)return;
+  switchTab('analyzer');
+  document.getElementById('input-text').value=example;
+  analyze();
+}
+
+/* ── Library ── */
+function renderLibrary(){
+  // Filters
+  const filtersEl=document.getElementById('lib-filters');
+  const levels=['all','L1','L2','L3','L4'];
+  const labels=['전체','L1','L2','L3','L4'];
+  filtersEl.innerHTML=levels.map((l,i)=>`<button class="lib-filter-btn ${currentLibFilter===l?'active':''}" onclick="filterLib('${l}')">${labels[i]}</button>`).join('');
+
+  // Cards
+  const gridEl=document.getElementById('lib-grid');
+  const analyzed=getAnalyzed();
+  const filtered=currentLibFilter==='all'?LIBRARY_DATA:LIBRARY_DATA.filter(d=>d.level===currentLibFilter);
+  gridEl.innerHTML=filtered.map((d,i)=>{
+    const isAnalyzed=analyzed.includes(d.text.trim());
+    return `<div class="lib-card ${isAnalyzed?'analyzed':''}" onclick="libCardClick(\`${d.text.replace(/`/g,'\\`')}\`)">
+      <div class="lib-check">&#10003;</div>
+      <div class="lib-card-top">
+        <span class="lib-badge lib-badge-${d.level}">${d.level}</span>
+        <span class="lib-topic">${d.topic}</span>
+      </div>
+      <div class="lib-text">${esc(d.text)}</div>
+      <div class="lib-chapter">${esc(d.chapter)}</div>
+    </div>`;
+  }).join('');
+}
+
+function filterLib(level){
+  currentLibFilter=level;
+  renderLibrary();
+}
+
+function libCardClick(text){
+  switchTab('analyzer');
+  document.getElementById('input-text').value=text;
+  analyze();
+}
+
+/* ── Analyzer ── */
 const SYSTEM_PROMPT=`당신은 EPL 영어학원의 의미순 맵 분석 전문가입니다.
 주어진 영어 본문을 다음 6박스 + 세로줄 정보로 분해하세요.
 
@@ -229,6 +488,7 @@ async function analyze(){
   const btn=document.getElementById('analyze-btn');
   btn.disabled=true;document.getElementById('loading').classList.add('show');
   document.getElementById('output').innerHTML='';document.getElementById('mode-bar').style.display='none';
+  document.getElementById('blank-sub-bar').classList.remove('show');
 
   try{
     const res=await fetch(WORKER_URL,{
@@ -253,14 +513,18 @@ async function analyze(){
     }
     if(!parsed.sentences)throw new Error('sentences 없음');
 
-    currentResult=parsed;currentMode='learn';
+    currentResult=parsed;currentMode='learn';blankTarget='all';
     document.getElementById('mode-bar').style.display='flex';
     setMode('learn');
     renderBoxes();
+
+    // Track progress
+    addAnalyzed(text);
+
     toast('분석 완료 · '+parsed.sentences.length+'문장');
   }catch(e){
     console.error(e);
-    document.getElementById('output').innerHTML=`<div class="input-card" style="text-align:center"><p style="color:var(--c-primary);margin-bottom:12px">⚠ ${esc(e.message)}</p><button class="btn btn-primary" onclick="analyze()">다시 시도</button></div>`;
+    document.getElementById('output').innerHTML=`<div class="input-card" style="text-align:center"><p style="color:var(--c-primary);margin-bottom:12px">${esc(e.message)}</p><button class="btn btn-primary" onclick="analyze()">다시 시도</button></div>`;
   }finally{btn.disabled=false;document.getElementById('loading').classList.remove('show')}
 }
 
@@ -270,7 +534,26 @@ function setMode(m){
   currentMode=m;
   document.querySelectorAll('.mode-btn').forEach(b=>b.classList.remove('active'));
   document.querySelector(`.mode-btn[onclick="setMode('${m}')"]`).classList.add('active');
+  // Show/hide blank sub-bar
+  const subBar=document.getElementById('blank-sub-bar');
+  if(m==='blank'){subBar.classList.add('show')}else{subBar.classList.remove('show')}
   renderBoxes();
+}
+
+function setBlankTarget(t){
+  blankTarget=t;
+  document.querySelectorAll('.blank-sub-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelector(`.blank-sub-btn[onclick="setBlankTarget('${t}')"]`).classList.add('active');
+  renderBoxes();
+}
+
+function shouldBlank(key){
+  if(currentMode!=='blank')return false;
+  if(blankTarget==='all')return true;
+  if(blankTarget==='verb')return key==='verb';
+  if(blankTarget==='object')return key==='object';
+  if(blankTarget==='place-time')return key==='where'||key==='when';
+  return false;
 }
 
 function renderBoxes(){
@@ -284,11 +567,13 @@ function renderBoxes(){
     html+=`<div class="sent-orig">${esc(s.original)}</div>`;
 
     // 6박스 그리드
-    html+=`<div class="boxes ${currentMode==='blank'?'blank-mode':''}">`;
+    const hasAnyBlank=currentMode==='blank';
+    html+=`<div class="boxes ${hasAnyBlank?'blank-mode':''}">`;
     BOX_KEYS.forEach((key,i)=>{
       const b=s.boxes[key];
       const isEmpty=!b;
       const labelClass='box-label-'+BOX_CSS[i];
+      const isBlank=shouldBlank(key);
       html+=`<div class="box ${isEmpty?'empty':''}">`;
       html+=`<div class="box-label ${labelClass}">${BOX_LABELS[i]}<br><span style="font-size:7px;opacity:.7">${BOX_EN[i]}</span></div>`;
       html+=`<div class="box-dots"></div>`;
@@ -296,12 +581,12 @@ function renderBoxes(){
         html+=`<div class="box-ko">&nbsp;</div><div class="box-en">&nbsp;</div>`;
       }else{
         html+=`<div class="box-ko">${esc(b.korean)}</div>`;
-        if(currentMode==='blank'){
-          html+=`<div class="box-en" style="color:transparent;border-bottom:1.5px dashed var(--rule)">&nbsp;</div>`;
+        if(isBlank){
+          html+=`<div class="box-en blanked" style="color:transparent;border-bottom:1.5px dashed var(--rule)">&nbsp;</div>`;
         }else{
           html+=`<div class="box-en">${esc(b.english)}</div>`;
         }
-        if(b.grammar_notes&&currentMode!=='blank')html+=`<div class="box-note">${esc(b.grammar_notes)}</div>`;
+        if(b.grammar_notes&&!isBlank)html+=`<div class="box-note">${esc(b.grammar_notes)}</div>`;
       }
       html+=`</div>`;
     });
@@ -324,6 +609,21 @@ function renderBoxes(){
     out.innerHTML+=html;
   });
 }
+
+/* ── Init ── */
+function init(){
+  updateProgressCount();
+  // Hash routing
+  const hash=location.hash.replace('#','');
+  if(hash==='map'||hash==='library'){switchTab(hash)}
+  else{switchTab('analyzer')}
+  renderMap();
+}
+window.addEventListener('hashchange',()=>{
+  const hash=location.hash.replace('#','');
+  if(['map','analyzer','library'].includes(hash))switchTab(hash);
+});
+init();
 </script>
 </body>
 </html>
