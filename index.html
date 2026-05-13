@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EPL 의미순 맵</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Noto+Serif+KR:wght@300;400;500;700;900&family=JetBrains+Mono:wght@300;400;500&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1c1916;--ink-soft:#3a342e;--ink-mute:#6b635a;
+  --paper:#f3efe7;--paper-deep:#e9e3d6;--paper-card:#fbf8f0;
+  --c-primary:#a04525;--c-secondary:#3d5a7d;--c-accent:#486b56;
+  --rule:rgba(28,25,22,0.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--paper);color:var(--ink);font-family:'Noto Serif KR',serif;font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:32px 24px 100px}
+
+/* ── 마스트헤드 ── */
+.mast{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:12px;border-bottom:.5px solid var(--ink);margin-bottom:28px}
+.mast-brand{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:400;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-mute)}
+
+/* ── 타이틀 ── */
+.page-title{font-weight:900;font-size:36px;line-height:1.25;letter-spacing:-.03em;margin-bottom:8px}
+.page-title em{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;color:var(--c-primary)}
+.deck{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px;color:var(--ink-mute);margin-bottom:28px}
+
+/* ── 입력 카드 ── */
+.input-card{background:var(--paper-card);border:.5px solid var(--rule);padding:28px;margin-bottom:24px}
+.input-card h2{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-mute);margin-bottom:14px}
+textarea{width:100%;border:none;border-bottom:.5px solid var(--rule);padding:12px 0;font-family:'Gowun Batang',serif;font-size:16px;line-height:1.7;resize:vertical;min-height:100px;color:var(--ink);background:transparent;outline:none}
+textarea:focus{border-bottom-color:var(--c-primary)}
+
+.controls{display:flex;gap:20px;flex-wrap:wrap;margin-top:16px;align-items:flex-end}
+.ctrl-group label{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-mute);display:block;margin-bottom:4px}
+.ctrl-group select{border:none;border-bottom:.5px solid var(--rule);padding:8px 20px 8px 0;font-family:'Noto Serif KR',serif;font-size:14px;color:var(--ink);background:transparent;outline:none;cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%236b635a'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 4px center}
+
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 24px;border:none;cursor:pointer;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;transition:all .15s}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn-primary{background:var(--ink);color:var(--paper)}.btn-primary:hover:not(:disabled){background:var(--ink-soft)}
+.btn-secondary{background:transparent;color:var(--ink);border:.5px solid var(--rule)}.btn-secondary:hover{background:var(--paper-deep)}
+.btn-accent{background:var(--c-primary);color:#fff}.btn-accent:hover:not(:disabled){opacity:.85}
+.btn-row{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+
+/* ── 모드 토글 ── */
+.mode-bar{display:flex;gap:0;margin-bottom:20px;border:.5px solid var(--rule);width:fit-content}
+.mode-btn{padding:10px 24px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;background:var(--paper-card);color:var(--ink-mute);border:none;border-right:.5px solid var(--rule);transition:all .15s}
+.mode-btn:last-child{border-right:none}
+.mode-btn.active{background:var(--ink);color:var(--paper)}
+
+/* ── 로딩 ── */
+.loading{display:none;text-align:center;padding:40px;color:var(--ink-mute);font-style:italic}
+.loading.show{display:block}
+.pulse-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c-primary);animation:pulse 1.2s ease-in-out infinite;margin-right:10px;vertical-align:middle}
+@keyframes pulse{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:scale(1.1)}}
+
+/* ── 6박스 카드 ── */
+.sent-block{background:var(--paper-card);border:.5px solid var(--rule);margin-bottom:24px;page-break-inside:avoid}
+.sent-header{padding:16px 24px;border-bottom:.5px solid var(--rule);display:flex;justify-content:space-between;align-items:center}
+.sent-meta{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;color:var(--ink-mute);text-transform:uppercase}
+.sent-meta span{margin-right:12px}
+.sent-orig{padding:16px 24px;font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:500;color:var(--ink);line-height:1.5;border-bottom:.5px solid var(--rule)}
+
+/* 6박스 그리드 */
+.boxes{display:grid;grid-template-columns:repeat(6,1fr);border-bottom:.5px solid var(--rule)}
+.box{border-right:.5px solid var(--rule);text-align:center;position:relative}
+.box:last-child{border-right:none}
+.box-label{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:8px 4px;border-bottom:.5px solid var(--rule)}
+.box-label-grammar{background:var(--c-secondary);color:#fff}
+.box-label-who{background:var(--c-primary);color:#fff}
+.box-label-verb{background:var(--c-primary);color:#fff}
+.box-label-object{background:var(--c-accent);color:#fff}
+.box-label-where{background:var(--ink-mute);color:#fff}
+.box-label-when{background:var(--ink-mute);color:#fff}
+
+/* 도트 패턴 영역 (그림 그리기 공간) */
+.box-dots{height:48px;background-image:radial-gradient(circle,var(--rule) .8px,transparent .8px);background-size:12px 12px;background-position:center;border-bottom:.5px solid var(--rule)}
+
+/* 한국어 */
+.box-ko{padding:10px 8px;font-family:'Gowun Batang',serif;font-size:14px;color:var(--c-primary);min-height:40px;border-bottom:.5px solid var(--rule);line-height:1.4}
+
+/* 영어 */
+.box-en{padding:10px 8px;font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:500;color:var(--ink);min-height:40px;line-height:1.4}
+
+/* 문법 노트 */
+.box-note{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.06em;color:var(--ink-mute);padding:4px 6px;border-top:.5px solid var(--rule);text-transform:uppercase}
+
+/* 빈 박스 */
+.box.empty .box-ko{color:transparent}.box.empty .box-en{color:transparent}.box.empty .box-note{color:transparent}
+.box.empty .box-dots{opacity:.3}
+
+/* 빈칸 모드 */
+.blank-mode .box-en{color:transparent;border-bottom:1.5px dashed var(--rule);background:repeating-linear-gradient(90deg,transparent,transparent 18px,var(--rule) 18px,var(--rule) 18.5px)}
+
+/* 전체 해석 */
+.sent-trans{padding:14px 24px;font-size:14px;color:var(--ink-soft);display:flex;align-items:flex-start;gap:8px}
+.sent-trans-arrow{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;color:var(--c-primary);flex-shrink:0}
+
+/* 문법 노트 / 교사 메모 */
+.sent-note{padding:12px 24px;font-size:12px;color:var(--ink-mute);border-top:.5px solid var(--rule);font-family:'JetBrains Mono',monospace;letter-spacing:.04em}
+.sent-note b{color:var(--c-secondary)}
+
+/* ── 토스트 ── */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);color:var(--paper);padding:10px 24px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;z-index:9999;transition:transform .3s;pointer-events:none}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* ── 인쇄 ── */
+@media print{
+  .input-card,.mast,.mode-bar,.btn-row,.loading,.toast,.controls,.deck,.page-title{display:none!important}
+  .sent-block{box-shadow:none;break-inside:avoid}
+  body{background:#fff}.wrap{max-width:100%;padding:12px}
+  .boxes{grid-template-columns:repeat(6,1fr)}
+}
+@media(max-width:768px){
+  .wrap{padding:16px 12px 60px}
+  .page-title{font-size:26px}
+  .boxes{grid-template-columns:repeat(3,1fr)}
+  .controls{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="mast">
+  <div class="mast-brand">EPL Sentence Map System</div>
+  <div style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ink-mute)">Phase 1</div>
+</div>
+
+<h1 class="page-title">의미순 <em>Map</em>으로<br>문장을 펼치세요.</h1>
+<p class="deck">6박스 의미순 맵 위에 영어 문장을 자동 배치합니다.</p>
+
+<div class="input-card">
+  <h2>Text Input</h2>
+  <textarea id="input-text" placeholder="영어 본문을 붙여넣으세요"></textarea>
+  <div class="controls">
+    <div class="ctrl-group">
+      <label>Level</label>
+      <select id="sel-level">
+        <option value="L1">L1 Foundation (초5~중1)</option>
+        <option value="L2" selected>L2 Intermediate (중1~중2)</option>
+        <option value="L3">L3 Advanced (중2~중3)</option>
+        <option value="L4">L4 Mastery (중3~고1)</option>
+      </select>
+    </div>
+    <div class="ctrl-group">
+      <label>Sample</label>
+      <select id="sel-sample" onchange="loadSample(this.value)">
+        <option value="">샘플 선택</option>
+        <option value="0">L1 · I read books.</option>
+        <option value="1">L2 · She is swimming in the pool now.</option>
+        <option value="2">L2 · Where does he play soccer?</option>
+        <option value="3">L3 · I like baseball, and my sister likes soccer.</option>
+      </select>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-primary" id="analyze-btn" onclick="analyze()">Analyze</button>
+    <button class="btn btn-secondary" onclick="document.getElementById('input-text').value='';toast('초기화')">Clear</button>
+    <button class="btn btn-secondary" onclick="window.print()">🖨 인쇄/PDF</button>
+  </div>
+</div>
+
+<div class="loading" id="loading"><span class="pulse-dot"></span>의미순 맵으로 배치하는 중…</div>
+
+<!-- 모드 토글 -->
+<div class="mode-bar" id="mode-bar" style="display:none">
+  <button class="mode-btn active" onclick="setMode('learn')">학습</button>
+  <button class="mode-btn" onclick="setMode('blank')">빈칸</button>
+  <button class="mode-btn" onclick="setMode('answer')">정답</button>
+</div>
+
+<div id="output"></div>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const WORKER_URL='https://bitter-leaf-eb4d.ahyoungkim0802.workers.dev';
+const SAMPLES=[
+  "I read books.",
+  "She is swimming in the pool now.",
+  "Where does he play soccer?",
+  "I like baseball, and my sister likes soccer."
+];
+const BOX_KEYS=['grammar','who','verb','object','where','when'];
+const BOX_LABELS=['문법박스','누가','동작','누구·무엇','어디','언제'];
+const BOX_EN=['Grammar','Who','Does','What/Whom','Where','When'];
+const BOX_CSS=['grammar','who','verb','object','where','when'];
+
+let currentResult=null, currentMode='learn';
+
+function toast(m){const e=document.getElementById('toast');e.textContent=m;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),1600)}
+function esc(s){return(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function loadSample(v){if(v==='')return;document.getElementById('input-text').value=SAMPLES[parseInt(v)];document.getElementById('sel-sample').value=''}
+
+const SYSTEM_PROMPT=`당신은 EPL 영어학원의 의미순 맵 분석 전문가입니다.
+주어진 영어 본문을 다음 6박스 + 세로줄 정보로 분해하세요.
+
+[6박스 (가로줄)]
+1. grammar: 접속사·연결어·의문사 (and, but, when, who, what, where, do/does/did 등). 없으면 null.
+2. who: 주어 (명사구 전체)
+3. verb: 동사 (시제/진행/조동사 포함된 그대로)
+4. object: 목적어·보어. 없으면 null.
+5. where: 장소 부사구. 없으면 null.
+6. when: 시간 부사구. 없으면 null.
+
+[세로줄]
+각 박스의 grammar_notes에 해당 박스의 문법 형태 표기:
+- who: 명사/대명사/명사구/동명사구/to부정사구
+- verb: 시제(현재/과거/미래) + 진행/완료/수동 + 조동사
+- object: 명사/형용사(보어)/to부정사/동명사/that절
+- where, when: 전치사구/부사
+
+[규칙]
+- 접속사(and/but/or/so)로 연결된 복합문은 절별로 별도 문장으로 분리
+- 의문문에서 의문사/조동사가 grammar 박스로 이동했다면 movement에 표시
+- form은 "1형식"~"5형식" 중 하나
+- sentence_type: "평서문|의문문|명령문|감탄문"
+- JSON 외 텍스트 절대 금지
+
+[출력 JSON]
+{"sentences":[{"original":"...","korean_natural":"...","sentence_type":"평서문","structure_type":"단문","form":"3형식","boxes":{"grammar":{"english":"...","korean":"...","grammar_notes":"..."}|null,"who":{"english":"...","korean":"...","grammar_notes":"..."},"verb":{"english":"...","korean":"...","grammar_notes":"..."},"object":{"english":"...","korean":"...","grammar_notes":"..."}|null,"where":{"english":"...","korean":"...","grammar_notes":"..."}|null,"when":{"english":"...","korean":"...","grammar_notes":"..."}|null},"movement":{"is_question":false,"moved_word":null,"moved_from":null,"moved_to":"grammar"},"level_check":"L2","teacher_note":"..."}]}`;
+
+async function analyze(){
+  const text=document.getElementById('input-text').value.trim();
+  if(!text){toast('본문을 입력해주세요');return}
+  const level=document.getElementById('sel-level').value;
+  const btn=document.getElementById('analyze-btn');
+  btn.disabled=true;document.getElementById('loading').classList.add('show');
+  document.getElementById('output').innerHTML='';document.getElementById('mode-bar').style.display='none';
+
+  try{
+    const res=await fetch(WORKER_URL,{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:'claude-haiku-4-5-20251001',max_tokens:8192,system:SYSTEM_PROMPT,messages:[{role:'user',content:`레벨: ${level}\n\n본문:\n${text}\n\nJSON 형식으로만 응답하세요.`}]})
+    });
+    const data=await res.json();
+    let raw='';
+    if(data.content&&data.content[0])raw=data.content[0].text;
+    else if(data.error)throw new Error(data.error.message||data.error);
+    else throw new Error('응답 오류');
+
+    raw=raw.replace(/```json\s*/g,'').replace(/```\s*/g,'').trim();
+    const fi=raw.indexOf('{'),li=raw.lastIndexOf('}');
+    if(fi>=0&&li>fi)raw=raw.substring(fi,li+1);
+
+    let parsed;
+    try{parsed=JSON.parse(raw)}catch(e){
+      const lg=raw.lastIndexOf(']}');
+      if(lg>0)try{parsed=JSON.parse(raw.substring(0,lg+2)+'}')}catch(e2){}
+      if(!parsed)throw new Error('JSON 파싱 실패');
+    }
+    if(!parsed.sentences)throw new Error('sentences 없음');
+
+    currentResult=parsed;currentMode='learn';
+    document.getElementById('mode-bar').style.display='flex';
+    setMode('learn');
+    renderBoxes();
+    toast('분석 완료 · '+parsed.sentences.length+'문장');
+  }catch(e){
+    console.error(e);
+    document.getElementById('output').innerHTML=`<div class="input-card" style="text-align:center"><p style="color:var(--c-primary);margin-bottom:12px">⚠ ${esc(e.message)}</p><button class="btn btn-primary" onclick="analyze()">다시 시도</button></div>`;
+  }finally{btn.disabled=false;document.getElementById('loading').classList.remove('show')}
+}
+
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter')analyze()});
+
+function setMode(m){
+  currentMode=m;
+  document.querySelectorAll('.mode-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelector(`.mode-btn[onclick="setMode('${m}')"]`).classList.add('active');
+  renderBoxes();
+}
+
+function renderBoxes(){
+  if(!currentResult)return;
+  const out=document.getElementById('output');
+  out.innerHTML='';
+
+  currentResult.sentences.forEach((s,si)=>{
+    let html=`<div class="sent-block">`;
+    html+=`<div class="sent-header"><div class="sent-meta"><span>${esc(s.form)}</span><span>${esc(s.sentence_type)}</span><span>${esc(s.structure_type)}</span><span>${esc(s.level_check)}</span></div></div>`;
+    html+=`<div class="sent-orig">${esc(s.original)}</div>`;
+
+    // 6박스 그리드
+    html+=`<div class="boxes ${currentMode==='blank'?'blank-mode':''}">`;
+    BOX_KEYS.forEach((key,i)=>{
+      const b=s.boxes[key];
+      const isEmpty=!b;
+      const labelClass='box-label-'+BOX_CSS[i];
+      html+=`<div class="box ${isEmpty?'empty':''}">`;
+      html+=`<div class="box-label ${labelClass}">${BOX_LABELS[i]}<br><span style="font-size:7px;opacity:.7">${BOX_EN[i]}</span></div>`;
+      html+=`<div class="box-dots"></div>`;
+      if(isEmpty){
+        html+=`<div class="box-ko">&nbsp;</div><div class="box-en">&nbsp;</div>`;
+      }else{
+        html+=`<div class="box-ko">${esc(b.korean)}</div>`;
+        if(currentMode==='blank'){
+          html+=`<div class="box-en" style="color:transparent;border-bottom:1.5px dashed var(--rule)">&nbsp;</div>`;
+        }else{
+          html+=`<div class="box-en">${esc(b.english)}</div>`;
+        }
+        if(b.grammar_notes&&currentMode!=='blank')html+=`<div class="box-note">${esc(b.grammar_notes)}</div>`;
+      }
+      html+=`</div>`;
+    });
+    html+=`</div>`;
+
+    // 의문사 이동 표시
+    if(s.movement&&s.movement.is_question&&s.movement.moved_word){
+      html+=`<div class="sent-note"><b>이동:</b> "${esc(s.movement.moved_word)}" → ${esc(s.movement.moved_to)} 박스로 이동</div>`;
+    }
+
+    // 전체 해석
+    html+=`<div class="sent-trans"><span class="sent-trans-arrow">→</span>${esc(s.korean_natural)}</div>`;
+
+    // 교사 메모
+    if(s.teacher_note&&currentMode==='learn'){
+      html+=`<div class="sent-note"><b>Teacher Note:</b> ${esc(s.teacher_note)}</div>`;
+    }
+
+    html+=`</div>`;
+    out.innerHTML+=html;
+  });
+}
+</script>
+</body>
+</html>
